@@ -1,10 +1,15 @@
 import axios from "axios";
 export const getStockData = async (stockName, period) => {
+    var dummy = "sk-live-lH8o6tTk4WiWm2Wqdi3HfnsNsd1SdlCoW1d601bD"
     try {
         const response = await axios.get("https://stock.indianapi.in/historical_data", {
             params: {
                 stock_name: stockName,
                 period: period,
+                filter: "price"
+            },
+                headers: {
+                "x-api-key": dummy, 
             },
         });
         console.log("API Response:", response.data);
